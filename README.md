@@ -21,6 +21,23 @@ Check out a more detailed tutorial on [our blog](https://oxylabs.io/blog/automat
     + [Scraping all the products on a specific category](#scraping-all-the-products-on-a-specific-category)
   * [How to use AutoScraper with proxies](#how-to-use-autoscraper-with-proxies)
   * [Saving and loading an AutoScraper model](#saving-and-loading-an-autoscraper-model)
+* [What is AutoScraper?](#what-is-autoscraper)
+* [Practical use cases](#practical-use-cases)
+* [Why choose Oxylabs?](#why-choose-oxylabs)
+* [FAQ](#faq)
+* [Learn more](#learn-more)
+* [Contacts](#contacts)
+
+## What is AutoScraper?
+
+AutoScraper is a Python library that builds a scraper from examples instead of selectors. You give it
+a URL and a few sample values you want from the page; it works out where they live in the markup and
+produces a model that pulls the same fields from similar pages.
+
+For the autoscraper Python workflow that means no XPath or CSS written by hand, and a model you can
+save to disk and reload later. The trade-off is the usual one: the model depends on the page's
+structure staying put, and on your requests being served in the first place — which is why the proxy
+section below matters as soon as the job runs more than once.
 
 ## Methods to install AutoScraper
 
@@ -251,3 +268,62 @@ Similarly, we can load a scraper using:
 SavedScraper = AutoScraper()
 SavedScraper.load("file_name")
 ```
+
+## Practical use cases
+
+| Use case | What AutoScraper does |
+| --- | --- |
+| Prototyping a scraper quickly | Learns the fields from examples, with no selectors written |
+| Product listings across a category | One model applied to every page of the same shape |
+| Price monitoring | The saved model reloaded on a schedule |
+| Similar pages on many sites | A separate model per layout, each trained from samples |
+| Handing a scraper to someone else | The model file travels; the selector knowledge does not have to |
+| Scaling past a handful of requests | The same model, routed through proxies as shown above |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=automated-web-scraper-autoscraper&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How is AutoScraper different from BeautifulSoup?
+
+BeautifulSoup parses markup you navigate yourself. AutoScraper infers the navigation from examples,
+so you supply sample values rather than selectors.
+
+### Does the model keep working when the site changes?
+
+Only while the structure it learned stays recognisable. A redesign means retraining — the same
+weakness any selector-based scraper has.
+
+### Can I save a trained model?
+
+Yes. Saving and loading a model is covered above, so training happens once and later runs just load
+the file.
+
+### Why do I need proxies with AutoScraper?
+
+Because repeated requests from one address get rate-limited or blocked, whatever library made them.
+The proxy section above shows how to route requests through one.
+
+### Does it handle JavaScript-rendered pages?
+
+Not on its own — it works on the HTML it receives. Pages that build their content in the browser
+need something that renders them first.
+
+## Learn more
+
+- [Proxy integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=automated-web-scraper-autoscraper&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=automated-web-scraper-autoscraper&groupid=877)
+- [Proxy documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=automated-web-scraper-autoscraper&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=automated-web-scraper-autoscraper&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=automated-web-scraper-autoscraper&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
